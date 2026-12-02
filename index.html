@@ -1,0 +1,479 @@
+<!-- 1. Indica al navegador que este documento usa HTML5 moderno -->
+<!DOCTYPE html>
+<html lang="es">
+
+<!-- 2. HEAD: Configuración invisible (título de la pestaña y acentos en español) -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memelas Infonavit | Savia Nexo</title>
+  <style>
+    /* 1. COLORES Y FUENTE GENERAL DE LA PANTALLA */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #121417; /* Fondo oscuro para no cansar la vista */
+      color: #ffffff;            /* Letras blancas */
+      display: flex;
+      flex-direction: column;
+     height: 100vh;     /* Ocupa el 100% del alto de la tablet */
+    }
+
+    /* 2. BARRA SUPERIOR (Encabezado) */
+    header {
+      background-color: #1e2227;
+      padding: 12px 20px;
+      display: flex;             /* Pone los elementos en fila horizontal */
+      justify-content: space-between; /* Separa el título a la izq. y botones a la der. */
+      align-items: center;
+      border-bottom: 3px solid #2ecc71; /* Línea verde Savia Nexo */
+    }
+    header h1 { margin: 0; font-size: 22px; }
+    header button {
+      background-color: #f39c12; /* Botón naranja para Corte del día */
+      border: none;
+      padding: 10px 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    header img { border-radius: 50%; border: 2px solid #2ecc71; }
+
+    /* 3. DIVISIÓN IZQUIERDA Y DERECHA (El corazón de tu libreta) */
+    main {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr; /* Izquierda más ancha que la derecha */
+      gap: 15px;
+      padding: 15px;
+      flex: 1; /* Ocupa todo el espacio sobrante entre header y footer */
+    }
+
+    /* Estilo de cada caja (Izquierda y Derecha) */
+    section {
+      background-color: #1e2227;
+      padding: 15px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 4. BOTONES DE PLATILLOS EN 2 COLUMNAS */
+    section div {
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* 2 botones por fila */
+      gap: 10px;
+      margin-top: 10px;
+    }
+    section div button {
+      background-color: #2a2f36;
+      color: white;
+      border: 1px solid #444;
+      padding: 18px 10px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    /* 5. LISTA DE PEDIDO Y BOTONES DE COBRO */
+    ul {
+      list-style: none;
+      padding: 0;
+      flex: 1;
+      overflow-y: auto;      /* Solo esta lista hace scroll si hay muchos platillos */
+      max-height: 48vh;      /* Limita el alto para que Total y Cobro nunca se bajen */
+      padding-right: 4px;
+    }
+    li {
+      background-color: #2a2f36;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+       select, input[type="text"] {
+      padding: 8px;
+      background-color: #2a2f36;
+      color: white;
+      border: 1px solid #555;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+
+    /* 6. PIE DE PÁGINA */
+    footer {
+      text-align: center;
+      padding: 8px;
+      background-color: #0d0f11;
+      color: #95a5a6;
+      font-size: 13px;
+    }
+        /* Agrupa Corte del día + Broti pegados a la derecha */
+    .header-derecha {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Divide Efectivo y Transferencia en 2 columnas grandes */
+    .botones-cobro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .botones-cobro button {
+      padding: 16px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-efectivo { background-color: #2ecc71; color: #000; }
+    .btn-transf { background-color: #3498db; color: #fff; }
+    footer strong { color: #2ecc71; }
+      .btn-reiniciar {
+      background-color: #e74c3c !important;
+      color: white !important;
+    }
+     /* Burbuja de diálogo de Broti */
+    .broti-burbuja {
+      background-color: #0f291e;
+      border: 1.5px solid #2ecc71;
+      color: #ecf0f1;
+      padding: 6px 12px;
+      border-radius: 14px 14px 2px 14px;
+      font-size: 12px;
+      font-weight: bold;
+      max-width: 195px;
+      line-height: 1.2;
+      box-shadow: 0 0 8px rgba(46, 204, 113, 0.3);
+    }
+    /* Avatar circular de Broti más grande y protagonista */
+    .broti-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #2ecc71;
+      box-shadow: 0 0 12px rgba(46, 204, 113, 0.7);
+    }
+    /* Contenedor central de Broti en el encabezado */
+    .broti-centro {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Animación de Broti moviéndose contento de lado a lado */
+    @keyframes brotiContento {
+      0%, 100% { transform: rotate(-8deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.06); }
+    }
+
+    .broti-avatar {
+      animation: brotiContento 2.2s ease-in-out infinite;
+    }
+
+    /* Ajustamos la esquina de la burbuja para que apunte hacia Broti */
+    .broti-burbuja {
+      border-radius: 14px 14px 14px 2px;
+      max-width: 240px;
+    }
+    /* Alineación y tamaño legible del logotipo Savia Nexo */
+    footer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+    }
+    .logo-footer {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      margin: -10px 0; /* Compensa el espacio transparente arriba y abajo del PNG */
+    }
+ </style>
+</head>
+
+<!-- 3. BODY: Todo lo que pongas aquí adentro sí se verá en la pantalla -->
+<body>
+
+  <!-- BARRA SUPERIOR (Encabezado de tu boceto) -->
+  <header>
+    <h1>Memelas Infonavit</h1>
+
+    <!-- CENTRO: Broti protagonista animándose contento -->
+    <div class="broti-centro">
+      <img src="img/broti.jpg" alt="Broti" class="broti-avatar">
+      <div class="broti-burbuja">
+        🌱 ¡Hola, soy Broti! Tú despacha, yo cuido la caja.
+      </div>
+    </div>
+
+    <!-- DERECHA: Botones operativos -->
+    <div class="header-derecha">
+      <button onclick="verCorte()">📊 Corte del día</button>
+      <button class="btn-reiniciar" onclick="reiniciarDia()">🔄 Nuevo Día</button>
+    </div>
+  </header>
+  <!-- CONTENEDOR PRINCIPAL: Agrupa la parte izquierda y derecha de la pantalla -->
+  <main>
+
+    <!-- SECCIÓN IZQUIERDA: Control de mesas y menú de platillos -->
+    <section>
+
+      <!-- Selector desplegable para elegir qué mesa vas a atender -->
+          <label>Mesa / Cuenta:</label>
+      <select id="select-mesa" onchange="cambiarMesa()">
+        <option value="Mesa 1">Mesa 1</option>
+        <option value="Mesa 2">Mesa 2</option>
+        <option value="Mesa 3">Mesa 3</option>
+        <option value="Mesa 4">Mesa 4</option>
+        <option value="Mesa 5">Mesa 5</option>
+        <option value="Para Llevar">Para Llevar</option>
+      </select>
+
+          <label>Mesero:</label>
+      <input type="text" id="input-mesero" value="Mario" oninput="cambiarMesero()" placeholder="Escribe nombre...">
+
+      <!-- Subtítulo para la zona de comida -->
+      <h2>Platillos</h2>
+
+      <!-- <div> es una caja agrupadora para los botones del menú -->
+          <div>
+        <button onclick="agregar('Memela Blanca', 30)">Memela Blanca - $30</button>
+        <button onclick="agregar('Memela Roja', 35)">Memela Roja - $35</button>
+        <button onclick="agregar('Memela Verde', 35)">Memela Verde - $35</button>
+        <button onclick="agregar('Memela Bandera', 40)">Memela Bandera - $40</button>
+        <button onclick="agregar('Memela / Ingrediente extra', 40)">Memela / Ingrediente extra - $40</button>
+        <button onclick="agregar('Quesadillas', 45)">Quesadillas - $45</button>
+        <button onclick="agregar('Quesadilla / Ingrediente extra', 50)">Quesadilla / Ingrediente extra - $50</button>
+        <button onclick="agregar('Agua Fresca', 25)">Agua Fresca - $25</button>
+        <button onclick="agregar('Café', 25)">Café - $25</button>
+      </div>
+ </section>
+    <!-- Aquí abajo pegaremos la Sección Derecha antes de cerrar </main> -->
+      <!-- SECCIÓN DERECHA: Cuenta activa, lista de pedido y botones de cobro -->
+    <section>
+      <h2 id="titulo-mesa">Cuenta activa: Mesa 1</h2>
+      <span id="texto-mesero">Atiende: Mario</span>
+
+      <!-- Lista vacía: JavaScript pondrá aquí los platillos al tocarlos -->
+      <ul id="lista-pedido"></ul>
+
+      <!-- Total acumulado de la cuenta -->
+      <h3 id="total-cuenta">Total: $0</h3>
+
+      <!-- Botones finales para cerrar la venta -->
+      <div class="botones-cobro">
+        <button class="btn-efectivo" onclick="cobrar('Efectivo')">💵 Efectivo</button>
+        <button class="btn-transf" onclick="cobrar('Transferencia')">📱 Transferencia</button>
+      </div>
+    </section>
+  </main>
+  <!-- PIE DE PÁGINA: Tu firma comercial de agencia -->
+  <footer>
+    <span>Impulsado por</span>
+    <img src="img/logo_savianexo.png" alt="Savia Nexo" class="logo-footer">
+    <span>· Atlixco, Puebla</span>
+  </footer>
+  <!-- CEREBRO EN JAVASCRIPT (Conecta con los botones del HTML) -->
+  <script>
+    // 1. GENERADOR AUTOMÁTICO: "Para Llevar" primero + 20 Mesas
+    let cuentasGuardadas = JSON.parse(localStorage.getItem("sn_cuentas_infonavit_v2"));
+    let cuentas = cuentasGuardadas || {};
+
+    if (!cuentasGuardadas) {
+      cuentas["Para Llevar"] = { mesero: "Mario", items: [] };
+      for (let i = 1; i <= 20; i++) {
+        cuentas["Mesa " + i] = { mesero: "Mario", items: [] };
+      }
+    }
+
+    // Llenamos el <select> de mesas automáticamente
+    let selectMesa = document.getElementById("select-mesa");
+    selectMesa.innerHTML = "";
+    Object.keys(cuentas).forEach(nombreMesa => {
+      let opt = document.createElement("option");
+      opt.value = nombreMesa;
+      opt.textContent = nombreMesa;
+      selectMesa.appendChild(opt);
+    });
+
+    // Cargamos ventas del día guardadas en memoria permanente
+    let ventasDelDia = JSON.parse(localStorage.getItem("sn_ventas_infonavit")) || [];
+    let mesaActual = "Para Llevar";
+
+    // Función auxiliar para guardar todo en la tablet al instante
+    function guardarEnMemoria() {
+      localStorage.setItem("sn_cuentas_infonavit_v2", JSON.stringify(cuentas));
+      localStorage.setItem("sn_ventas_infonavit", JSON.stringify(ventasDelDia));
+    }   
+// FUNCIÓN 1: Agregar platillo
+    function agregar(nombre, precio) {
+      let lista = cuentas[mesaActual].items;
+      let encontrado = lista.find(item => item.nombre === nombre);
+
+      if (encontrado) {
+        encontrado.cantidad += 1;
+      } else {
+        lista.push({ nombre: nombre, precio: precio, cantidad: 1 });
+      }
+      guardarEnMemoria();
+      actualizarPantalla();
+    }
+
+    // FUNCIÓN 2: Sumar o restar cantidad
+    function cambiarCantidad(index, cambio) {
+      let lista = cuentas[mesaActual].items;
+      lista[index].cantidad += cambio;
+
+      if (lista[index].cantidad <= 0) {
+        lista.splice(index, 1);
+      }
+      guardarEnMemoria();
+      actualizarPantalla();
+    }
+
+    // FUNCIÓN 3: Borrar renglón completo
+    function borrarItem(index) {
+      cuentas[mesaActual].items.splice(index, 1);
+      guardarEnMemoria();
+      actualizarPantalla();
+    }
+
+    // FUNCIÓN 4: Cambiar de mesa
+    function cambiarMesa() {
+      mesaActual = document.getElementById("select-mesa").value;
+      document.getElementById("input-mesero").value = cuentas[mesaActual].mesero;
+      actualizarPantalla();
+    }
+
+    // FUNCIÓN 5: Cambiar mesero
+    function cambiarMesero() {
+      let nombreEscrito = document.getElementById("input-mesero").value;
+      cuentas[mesaActual].mesero = nombreEscrito || "Sin nombre";
+      guardarEnMemoria();
+      actualizarPantalla();
+    }
+
+    // FUNCIÓN 6: Dibujar ticket con NÚMERO DE PIEZAS GRANDE
+    function actualizarPantalla() {
+      let cuenta = cuentas[mesaActual];
+      document.getElementById("titulo-mesa").textContent = "Cuenta activa: " + mesaActual;
+      document.getElementById("texto-mesero").textContent = "Atiende: " + cuenta.mesero;
+
+      // Marcamos en el selector qué mesas tienen cuenta abierta con un punto
+      Array.from(selectMesa.options).forEach(opt => {
+        let tienePedido = cuentas[opt.value].items.length > 0;
+        opt.textContent = tienePedido ? opt.value + " ● (Ocupada)" : opt.value;
+      });
+
+      let ul = document.getElementById("lista-pedido");
+      ul.innerHTML = "";
+      let total = 0;
+
+      cuenta.items.forEach((item, index) => {
+        let subtotal = item.precio * item.cantidad;
+        total += subtotal;
+
+        ul.innerHTML += `
+          <li>
+            <div>
+              <strong style="font-size: 16px;">${item.nombre}</strong><br>
+              <small style="color: #95a5a6;">$${item.precio} c/u → Subtotal: $${subtotal}</small>
+            </div>
+            <div style="display:flex; align-items:center;">
+              <button onclick="cambiarCantidad(${index}, -1)" style="padding:6px 12px; font-weight:bold; cursor:pointer;">-</button>
+              <span style="margin: 0 12px; font-size: 22px; font-weight: bold; color: #f39c12;">${item.cantidad}</span>
+              <button onclick="cambiarCantidad(${index}, 1)" style="padding:6px 12px; font-weight:bold; cursor:pointer;">+</button>
+              <button onclick="borrarItem(${index})" style="background:#e74c3c; color:white; margin-left:10px; border:none; padding:6px 10px; border-radius:6px; font-weight:bold; cursor:pointer;">Delete</button>
+            </div>
+          </li>
+        `;
+      });
+
+      document.getElementById("total-cuenta").textContent = "Total: $" + total;
+    }
+
+    // FUNCIÓN 7: Cobrar y guardar detalle de platillos vendidos
+    function cobrar(metodo) {
+      let lista = cuentas[mesaActual].items;
+      if (lista.length === 0) return alert("La cuenta está en $0.");
+
+      let total = lista.reduce((suma, item) => suma + (item.precio * item.cantidad), 0);
+
+      if (metodo === "Efectivo") {
+        let pago = prompt("Total a cobrar: $" + total + "\n¿Con cuánto billete paga el cliente?");
+        if (pago === null) return;
+        let cambio = Number(pago) - total;
+        if (cambio < 0) return alert("Falta dinero. El total es $" + total);
+        alert("✅ Cobrado en Efectivo.\nCambio a entregar: $" + cambio);
+      } else {
+        alert("✅ Venta de $" + total + " registrada por Transferencia.");
+      }
+
+      // Guardamos una copia de los platillos vendidos junto con el total y método
+      ventasDelDia.push({
+        mesa: mesaActual,
+        items: JSON.parse(JSON.stringify(lista)),
+        total: total,
+        metodo: metodo
+      });
+
+      cuentas[mesaActual].items = [];
+      guardarEnMemoria();
+      actualizarPantalla();
+    }
+
+    // FUNCIÓN 8: Corte del día con desglose de platillos
+    function verCorte() {
+      let efectivo = 0;
+      let transf = 0;
+      let conteoPlatillos = {};
+
+      ventasDelDia.forEach(v => {
+        if (v.metodo === "Efectivo") efectivo += v.total;
+        else transf += v.total;
+
+        // Contamos cuántos platillos de cada tipo se vendieron
+        if (v.items) {
+          v.items.forEach(item => {
+            conteoPlatillos[item.nombre] = (conteoPlatillos[item.nombre] || 0) + item.cantidad;
+          });
+        }
+      });
+
+      let detalleComida = "";
+      for (let [platillo, cant] of Object.entries(conteoPlatillos)) {
+        detalleComida += "• " + platillo + ": " + cant + " pzas\n";
+      }
+
+      alert(
+        "📊 CORTE DEL DÍA — MEMELAS INFONAVIT\n\n" +
+        "💵 Efectivo en caja: $" + efectivo + "\n" +
+        "📱 Transferencias: $" + transf + "\n" +
+        "💰 VENTA TOTAL: $" + (efectivo + transf) + "\n" +
+        "----------------------------------\n" +
+        "🍽️ PLATILLOS VENDIDOS:\n" +
+        (detalleComida || "Aún no hay ventas cerradas.")
+      );
+    }
+
+    // FUNCIÓN 9: Reiniciar turno para el día siguiente
+    function reiniciarDia() {
+      if (confirm("¿Seguro que ya hiciste tu corte y quieres borrar las ventas de hoy para empezar un turno nuevo?")) {
+        ventasDelDia = [];
+        guardarEnMemoria();
+        alert("✅ Turno reiniciado en $0.");
+      }
+    }
+
+    // Pintamos la pantalla al abrir por si había cuentas guardadas
+    actualizarPantalla();
+  </script>
+</body>
+</html>
