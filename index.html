@@ -197,6 +197,69 @@
       object-fit: contain;
       margin: -10px 0; /* Compensa el espacio transparente arriba y abajo del PNG */
     }
+     /* VENTANA EMERGENTE (MODAL) DE INGREDIENTES EXTRA */
+    .modal-fondo {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-caja {
+      background-color: #1e2227;
+      border: 2px solid #2ecc71;
+      border-radius: 14px;
+      padding: 20px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+    }
+    .modal-caja h3 { margin-top: 0; color: #2ecc71; font-size: 20px; }
+    .grid-extras {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .btn-extra {
+      background-color: #2a2f36;
+      color: white;
+      border: 2px solid #444;
+      padding: 14px 10px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-extra.activo {
+      background-color: #0f291e;
+      border-color: #2ecc71;
+      color: #2ecc71;
+    }
+    .btn-confirmar-extra {
+      width: 100%;
+      background-color: #2ecc71;
+      color: #000;
+      border: none;
+      padding: 15px;
+      font-size: 17px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .btn-cancelar-extra {
+      width: 100%;
+      background-color: #444;
+      color: white;
+      border: none;
+      padding: 10px;
+      font-size: 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
  </style>
 </head>
 
@@ -214,9 +277,9 @@
         🌱 ¡Hola, soy Broti! Tú despacha, yo cuido la caja.
       </div>
     </div>
-
     <!-- DERECHA: Botones operativos -->
     <div class="header-derecha">
+      <button onclick="registrarGasto()" style="background-color:#8e44ad; color:white;">Registrar Gasto</button>
       <button onclick="verCorte()">📊 Corte del día</button>
       <button class="btn-reiniciar" onclick="reiniciarDia()">🔄 Nuevo Día</button>
     </div>
@@ -228,33 +291,31 @@
     <section>
 
       <!-- Selector desplegable para elegir qué mesa vas a atender -->
-          <label>Mesa / Cuenta:</label>
+      <label>Mesa / Cuenta:</label>
       <select id="select-mesa" onchange="cambiarMesa()">
-        <option value="Mesa 1">Mesa 1</option>
-        <option value="Mesa 2">Mesa 2</option>
-        <option value="Mesa 3">Mesa 3</option>
-        <option value="Mesa 4">Mesa 4</option>
-        <option value="Mesa 5">Mesa 5</option>
         <option value="Para Llevar">Para Llevar</option>
       </select>
 
-          <label>Mesero:</label>
+      <label>Mesero:</label>
       <input type="text" id="input-mesero" value="Mario" oninput="cambiarMesero()" placeholder="Escribe nombre...">
 
       <!-- Subtítulo para la zona de comida -->
-      <h2>Platillos</h2>
+      <h2>Platillos y Bebidas</h2>
 
-      <!-- <div> es una caja agrupadora para los botones del menú -->
-          <div>
-        <button onclick="agregar('Memela Blanca', 30)">Memela Blanca - $30</button>
-        <button onclick="agregar('Memela Roja', 35)">Memela Roja - $35</button>
-        <button onclick="agregar('Memela Verde', 35)">Memela Verde - $35</button>
-        <button onclick="agregar('Memela Bandera', 40)">Memela Bandera - $40</button>
-        <button onclick="agregar('Memela / Ingrediente extra', 40)">Memela / Ingrediente extra - $40</button>
-        <button onclick="agregar('Quesadillas', 45)">Quesadillas - $45</button>
-        <button onclick="agregar('Quesadilla / Ingrediente extra', 50)">Quesadilla / Ingrediente extra - $50</button>
-        <button onclick="agregar('Agua Fresca', 25)">Agua Fresca - $25</button>
-        <button onclick="agregar('Café', 25)">Café - $25</button>
+      <!-- 12 Fichas Oficiales: Comidas abren extras (+$5), Bebidas entran directo -->
+      <div>
+        <button onclick="abrirExtras('Memela Blanca', 30)">Memela Blanca - $30</button>
+        <button onclick="abrirExtras('Memela Roja', 30)">Memela Roja - $30</button>
+        <button onclick="abrirExtras('Memela Verde', 30)">Memela Verde - $30</button>
+        <button onclick="abrirExtras('Memela Bandera', 30)">Memela Bandera - $30</button>
+        <button onclick="abrirExtras('Quesadilla', 45)">Quesadilla - $45</button>
+        <button onclick="abrirExtras('Cemita', 115)">Cemita - $115</button>
+        <button onclick="abrirExtras('Tostada', 35)">Tostada - $35</button>
+        <button onclick="abrirExtras('Enchiladas', 75)">Enchiladas - $75</button>
+        <button onclick="abrirExtras('Mole de Panza', 120)">Mole de Panza - $120</button>
+        <button onclick="agregar('Agua Fresca 1L', 50)">Agua Fresca 1L - $50</button>
+        <button onclick="agregar('Agua Fresca 1/2L', 25)">Agua Fresca 1/2L - $25</button>
+        <button onclick="agregar('Nescafé', 25)">Nescafé - $25</button>
       </div>
  </section>
     <!-- Aquí abajo pegaremos la Sección Derecha antes de cerrar </main> -->
@@ -283,199 +344,313 @@
     <span>· Atlixco, Puebla</span>
   </footer>
   <!-- CEREBRO EN JAVASCRIPT (Conecta con los botones del HTML) -->
+    <!-- VENTANA EMERGENTE DE INGREDIENTES EXTRA (+$5 CADA UNO) -->
+  <div id="modal-extras" class="modal-fondo">
+    <div class="modal-caja">
+      <h3 id="modal-titulo">Platillo</h3>
+      <p style="color:#ccc; font-size:14px; margin:0;">Selecciona ingredientes extra (+$5 c/u):</p>
+      
+      <div class="grid-extras">
+        <button type="button" class="btn-extra" onclick="toggleExtra(this, '*Quesillo')">* Quesillo (+$5)</button>
+        <button type="button" class="btn-extra" onclick="toggleExtra(this, '*Tlales')">* Tlales (+$5)</button>
+        <button type="button" class="btn-extra" onclick="toggleExtra(this, '*Crema')">* Crema (+$5)</button>
+        <button type="button" class="btn-extra" onclick="toggleExtra(this, '*Queso')">* Queso (+$5)</button>
+      </div>
+
+      <button type="button" class="btn-confirmar-extra" id="btn-confirmar-modal" onclick="confirmarPlatilloConExtras()">
+        ✅ Agregar ($0)
+      </button>
+      <button type="button" class="btn-cancelar-extra" onclick="cerrarExtras()">
+        Cancelar
+      </button>
+    </div>
+  </div>
   <script>
+    // PIN ESTRICTO DEL DUEÑO (Sensible a mayúsculas/minúsculas)
+    const PIN_MAESTRO = "jk59";
+
+    function pedirPin(accion) {
+      let pinIngresado = prompt("🔒 SEGURIDAD SAVIA NEXO\nIngresa el PIN maestro para " + accion + ":");
+      if (pinIngresado === PIN_MAESTRO) {
+        return true;
+      } else {
+        if (pinIngresado !== null) {
+          alert("❌ PIN incorrecto. Acción bloqueada.");
+        }
+        return false;
+      }
+    }
+
     // 1. GENERADOR AUTOMÁTICO: "Para Llevar" primero + 20 Mesas
     let cuentasGuardadas = JSON.parse(localStorage.getItem("sn_cuentas_infonavit_v2"));
     let cuentas = cuentasGuardadas || {};
 
-    if (!cuentasGuardadas) {
-      cuentas["Para Llevar"] = { mesero: "Mario", items: [] };
-      for (let i = 1; i <= 20; i++) {
-        cuentas["Mesa " + i] = { mesero: "Mario", items: [] };
+    if (!cuentas["Para Llevar"]) cuentas["Para Llevar"] = { mesero: "Mostrador", items: [] };
+    for (let i = 1; i <= 20; i++) {
+      let nombreMesa = "Mesa " + i;
+      if (!cuentas[nombreMesa]) {
+        cuentas[nombreMesa] = { mesero: "Mario", items: [] };
       }
     }
 
-    // Llenamos el <select> de mesas automáticamente
-    let selectMesa = document.getElementById("select-mesa");
-    selectMesa.innerHTML = "";
-    Object.keys(cuentas).forEach(nombreMesa => {
-      let opt = document.createElement("option");
-      opt.value = nombreMesa;
-      opt.textContent = nombreMesa;
-      selectMesa.appendChild(opt);
-    });
-
-    // Cargamos ventas del día guardadas en memoria permanente
-    let ventasDelDia = JSON.parse(localStorage.getItem("sn_ventas_infonavit")) || [];
+    let ventas = JSON.parse(localStorage.getItem("sn_ventas_infonavit")) || [];
+    let gastos = JSON.parse(localStorage.getItem("sn_gastos_infonavit")) || [];
     let mesaActual = "Para Llevar";
 
-    // Función auxiliar para guardar todo en la tablet al instante
-    function guardarEnMemoria() {
+    // VARIABLES PARA EL MODAL DE INGREDIENTES EXTRA
+    let platilloTemp = "";
+    let precioBaseTemp = 0;
+    let extrasSeleccionados = [];
+
+    function abrirExtras(nombre, precio) {
+      platilloTemp = nombre;
+      precioBaseTemp = precio;
+      extrasSeleccionados = [];
+      document.getElementById("modal-titulo").innerText = nombre + " ($" + precio + ")";
+      document.querySelectorAll(".btn-extra").forEach(btn => btn.classList.remove("activo"));
+      actualizarBotonModal();
+      document.getElementById("modal-extras").style.display = "flex";
+    }
+
+    function toggleExtra(boton, nombreExtra) {
+      let idx = extrasSeleccionados.indexOf(nombreExtra);
+      if (idx === -1) {
+        extrasSeleccionados.push(nombreExtra);
+        boton.classList.add("activo");
+      } else {
+        extrasSeleccionados.splice(idx, 1);
+        boton.classList.remove("activo");
+      }
+      actualizarBotonModal();
+    }
+
+    function actualizarBotonModal() {
+      let totalConExtras = precioBaseTemp + (extrasSeleccionados.length * 5);
+      let texto = extrasSeleccionados.length === 0
+        ? "✅ Agregar Sencilla ($" + totalConExtras + ")"
+        : "✅ Agregar con Extras ($" + totalConExtras + ")";
+      document.getElementById("btn-confirmar-modal").innerText = texto;
+    }
+
+    function confirmarPlatilloConExtras() {
+      let totalFinal = precioBaseTemp + (extrasSeleccionados.length * 5);
+      let nombreFinal = extrasSeleccionados.length === 0
+        ? platilloTemp
+        : platilloTemp + " (" + extrasSeleccionados.join(", ") + ")";
+      agregar(nombreFinal, totalFinal);
+      cerrarExtras();
+    }
+
+    function cerrarExtras() {
+      document.getElementById("modal-extras").style.display = "none";
+    }
+
+    function guardarTodo() {
       localStorage.setItem("sn_cuentas_infonavit_v2", JSON.stringify(cuentas));
-      localStorage.setItem("sn_ventas_infonavit", JSON.stringify(ventasDelDia));
-    }   
-// FUNCIÓN 1: Agregar platillo
+      localStorage.setItem("sn_ventas_infonavit", JSON.stringify(ventas));
+      localStorage.setItem("sn_gastos_infonavit", JSON.stringify(gastos));
+      actualizarSelectMesas();
+    }
+
+    function actualizarSelectMesas() {
+      let select = document.getElementById("select-mesa");
+      select.innerHTML = "";
+
+      let listaOrdenada = ["Para Llevar"];
+      for (let i = 1; i <= 20; i++) listaOrdenada.push("Mesa " + i);
+
+      listaOrdenada.forEach(m => {
+        let opt = document.createElement("option");
+        opt.value = m;
+        let ocupada = cuentas[m].items.length > 0 ? " ● (Ocupada)" : "";
+        opt.innerText = m + ocupada;
+        if (m === mesaActual) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function cambiarMesa() {
+      mesaActual = document.getElementById("select-mesa").value;
+      document.getElementById("titulo-mesa").innerText = "Cuenta activa: " + mesaActual;
+      document.getElementById("input-mesero").value = cuentas[mesaActual].mesero;
+      document.getElementById("texto-mesero").innerText = "Atiende: " + cuentas[mesaActual].mesero;
+      dibujar();
+    }
+
+    function cambiarMesero() {
+      let nuevoNombre = document.getElementById("input-mesero").value;
+      cuentas[mesaActual].mesero = nuevoNombre;
+      document.getElementById("texto-mesero").innerText = "Atiende: " + nuevoNombre;
+      guardarTodo();
+    }
+
     function agregar(nombre, precio) {
       let lista = cuentas[mesaActual].items;
-      let encontrado = lista.find(item => item.nombre === nombre);
-
-      if (encontrado) {
-        encontrado.cantidad += 1;
+      let existente = lista.find(p => p.nombre === nombre && p.precio === precio);
+      if (existente) {
+        existente.cantidad++;
       } else {
         lista.push({ nombre: nombre, precio: precio, cantidad: 1 });
       }
-      guardarEnMemoria();
-      actualizarPantalla();
+      guardarTodo();
+      dibujar();
     }
 
-    // FUNCIÓN 2: Sumar o restar cantidad
-    function cambiarCantidad(index, cambio) {
-      let lista = cuentas[mesaActual].items;
-      lista[index].cantidad += cambio;
-
-      if (lista[index].cantidad <= 0) {
-        lista.splice(index, 1);
+    // CANDADO 1: Pedir PIN jk59 para restar cantidad
+    function cambiarCant(indice, cambio) {
+      if (cambio < 0) {
+        if (!pedirPin("restar un platillo de la cuenta")) return;
       }
-      guardarEnMemoria();
-      actualizarPantalla();
+      let lista = cuentas[mesaActual].items;
+      lista[indice].cantidad += cambio;
+      if (lista[indice].cantidad <= 0) lista.splice(indice, 1);
+      guardarTodo();
+      dibujar();
     }
 
-    // FUNCIÓN 3: Borrar renglón completo
-    function borrarItem(index) {
-      cuentas[mesaActual].items.splice(index, 1);
-      guardarEnMemoria();
-      actualizarPantalla();
+    // CANDADO 2: Pedir PIN jk59 para borrar platillo
+    function eliminar(indice) {
+      if (!pedirPin("eliminar este platillo de la cuenta")) return;
+      cuentas[mesaActual].items.splice(indice, 1);
+      guardarTodo();
+      dibujar();
     }
 
-    // FUNCIÓN 4: Cambiar de mesa
-    function cambiarMesa() {
-      mesaActual = document.getElementById("select-mesa").value;
-      document.getElementById("input-mesero").value = cuentas[mesaActual].mesero;
-      actualizarPantalla();
-    }
-
-    // FUNCIÓN 5: Cambiar mesero
-    function cambiarMesero() {
-      let nombreEscrito = document.getElementById("input-mesero").value;
-      cuentas[mesaActual].mesero = nombreEscrito || "Sin nombre";
-      guardarEnMemoria();
-      actualizarPantalla();
-    }
-
-    // FUNCIÓN 6: Dibujar ticket con NÚMERO DE PIEZAS GRANDE
-    function actualizarPantalla() {
-      let cuenta = cuentas[mesaActual];
-      document.getElementById("titulo-mesa").textContent = "Cuenta activa: " + mesaActual;
-      document.getElementById("texto-mesero").textContent = "Atiende: " + cuenta.mesero;
-
-      // Marcamos en el selector qué mesas tienen cuenta abierta con un punto
-      Array.from(selectMesa.options).forEach(opt => {
-        let tienePedido = cuentas[opt.value].items.length > 0;
-        opt.textContent = tienePedido ? opt.value + " ● (Ocupada)" : opt.value;
-      });
-
+    function dibujar() {
       let ul = document.getElementById("lista-pedido");
       ul.innerHTML = "";
       let total = 0;
 
-      cuenta.items.forEach((item, index) => {
+      cuentas[mesaActual].items.forEach((item, i) => {
         let subtotal = item.precio * item.cantidad;
         total += subtotal;
-
         ul.innerHTML += `
           <li>
-            <div>
-              <strong style="font-size: 16px;">${item.nombre}</strong><br>
-              <small style="color: #95a5a6;">$${item.precio} c/u → Subtotal: $${subtotal}</small>
-            </div>
-            <div style="display:flex; align-items:center;">
-              <button onclick="cambiarCantidad(${index}, -1)" style="padding:6px 12px; font-weight:bold; cursor:pointer;">-</button>
-              <span style="margin: 0 12px; font-size: 22px; font-weight: bold; color: #f39c12;">${item.cantidad}</span>
-              <button onclick="cambiarCantidad(${index}, 1)" style="padding:6px 12px; font-weight:bold; cursor:pointer;">+</button>
-              <button onclick="borrarItem(${index})" style="background:#e74c3c; color:white; margin-left:10px; border:none; padding:6px 10px; border-radius:6px; font-weight:bold; cursor:pointer;">Delete</button>
-            </div>
-          </li>
-        `;
+            <span><strong>${item.nombre}</strong> ($${item.precio}) = $${subtotal}</span>
+            <span style="display:flex; align-items:center; gap:6px;">
+              <button onclick="cambiarCant(${i}, -1)" style="padding:8px 14px; font-size:18px; font-weight:bold;">-</button>
+              <strong style="font-size:22px; min-width:26px; text-align:center; color:#f39c12;">${item.cantidad}</strong>
+              <button onclick="cambiarCant(${i}, 1)" style="padding:8px 14px; font-size:18px; font-weight:bold;">+</button>
+              <button onclick="eliminar(${i})" style="background:#e74c3c; color:white; padding:8px 12px; font-size:15px;">Delete</button>
+            </span>
+          </li>`;
       });
-
-      document.getElementById("total-cuenta").textContent = "Total: $" + total;
+      document.getElementById("total-cuenta").innerText = "Total: $" + total;
     }
 
-    // FUNCIÓN 7: Cobrar y guardar detalle de platillos vendidos
     function cobrar(metodo) {
       let lista = cuentas[mesaActual].items;
-      if (lista.length === 0) return alert("La cuenta está en $0.");
+      if (lista.length === 0) return alert("Esta cuenta está vacía.");
 
       let total = lista.reduce((suma, item) => suma + (item.precio * item.cantidad), 0);
 
       if (metodo === "Efectivo") {
-        let pago = prompt("Total a cobrar: $" + total + "\n¿Con cuánto billete paga el cliente?");
+        let pago = prompt("Total a cobrar: $" + total + "\n¿Con qué billete paga el cliente?");
         if (pago === null) return;
-        let cambio = Number(pago) - total;
-        if (cambio < 0) return alert("Falta dinero. El total es $" + total);
-        alert("✅ Cobrado en Efectivo.\nCambio a entregar: $" + cambio);
+        let billete = parseFloat(pago);
+        if (isNaN(billete) || billete < total) {
+          return alert("⚠️ El monto recibido es menor al total ($" + total + ").");
+        }
+        let cambio = billete - total;
+        alert("✅ COBRO EN EFECTIVO\nTotal: $" + total + "\nRecibido: $" + billete + "\n\n💵 CAMBIO A ENTREGAR: $" + cambio);
       } else {
-        alert("✅ Venta de $" + total + " registrada por Transferencia.");
+        alert("✅ COBRO POR TRANSFERENCIA\nTotal cobrado: $" + total);
       }
 
-      // Guardamos una copia de los platillos vendidos junto con el total y método
-      ventasDelDia.push({
+      let copiaPlatillos = JSON.parse(JSON.stringify(lista));
+      ventas.push({
         mesa: mesaActual,
-        items: JSON.parse(JSON.stringify(lista)),
+        mesero: cuentas[mesaActual].mesero,
+        metodo: metodo,
         total: total,
-        metodo: metodo
+        items: copiaPlatillos
       });
 
       cuentas[mesaActual].items = [];
-      guardarEnMemoria();
-      actualizarPantalla();
+      guardarTodo();
+      dibujar();
     }
 
-    // FUNCIÓN 8: Corte del día con desglose de platillos
+    // CANDADO 3: Registrar Gasto protegido con PIN jk59
+    function registrarGasto() {
+      if (!pedirPin("registrar un gasto de caja")) return;
+
+      let concepto = prompt("Concepto del gasto (ej. Masa, Quesillo, Gas, Pago mesero):");
+      if (!concepto || concepto.trim() === "") return;
+
+      let montoStr = prompt("Monto pagado ($ MXN):");
+      if (montoStr === null) return;
+      let monto = parseFloat(montoStr);
+      if (isNaN(monto) || monto <= 0) {
+        return alert("⚠️ Ingresa un monto válido mayor a 0.");
+      }
+
+      gastos.push({ concepto: concepto.trim(), monto: monto });
+      guardarTodo();
+      alert("✅ Gasto registrado: " + concepto.trim() + " (-$" + monto + ")");
+    }
+
     function verCorte() {
-      let efectivo = 0;
-      let transf = 0;
+      let efectivo = 0, transf = 0;
       let conteoPlatillos = {};
 
-      ventasDelDia.forEach(v => {
+      ventas.forEach(v => {
         if (v.metodo === "Efectivo") efectivo += v.total;
         else transf += v.total;
 
-        // Contamos cuántos platillos de cada tipo se vendieron
         if (v.items) {
           v.items.forEach(item => {
-            conteoPlatillos[item.nombre] = (conteoPlatillos[item.nombre] || 0) + item.cantidad;
+            if (!conteoPlatillos[item.nombre]) conteoPlatillos[item.nombre] = 0;
+            conteoPlatillos[item.nombre] += item.cantidad;
           });
         }
       });
 
-      let detalleComida = "";
-      for (let [platillo, cant] of Object.entries(conteoPlatillos)) {
-        detalleComida += "• " + platillo + ": " + cant + " pzas\n";
+      let totalVentas = efectivo + transf;
+      let totalGastos = gastos.reduce((suma, g) => suma + g.monto, 0);
+      let efectivoNeto = efectivo - totalGastos;
+
+      let detallePlatillos = "";
+      for (let platillo in conteoPlatillos) {
+        detallePlatillos += "• " + platillo + ": " + conteoPlatillos[platillo] + " vendidos\n";
       }
+      if (detallePlatillos === "") detallePlatillos = "Sin ventas registradas aún.\n";
 
-      alert(
-        "📊 CORTE DEL DÍA — MEMELAS INFONAVIT\n\n" +
-        "💵 Efectivo en caja: $" + efectivo + "\n" +
-        "📱 Transferencias: $" + transf + "\n" +
-        "💰 VENTA TOTAL: $" + (efectivo + transf) + "\n" +
-        "----------------------------------\n" +
-        "🍽️ PLATILLOS VENDIDOS:\n" +
-        (detalleComida || "Aún no hay ventas cerradas.")
-      );
+      let detalleGastos = "";
+      gastos.forEach(g => {
+        detalleGastos += "• " + g.concepto + ": -$" + g.monto + "\n";
+      });
+      if (detalleGastos === "") detalleGastos = "Sin gastos registrados.\n";
+
+      alert("📊 CORTE DEL DÍA - MEMELAS INFONAVIT\n" +
+            "----------------------------------\n" +
+            "💵 Ventas Efectivo: $" + efectivo + "\n" +
+            "📱 Ventas Transferencia: $" + transf + "\n" +
+            "💰 VENTA BRUTA TOTAL: $" + totalVentas + "\n" +
+            "----------------------------------\n" +
+            "📉 GASTOS DE CAJA (-$" + totalGastos + "):\n" +
+            detalleGastos +
+            "✅ EFECTIVO NETO EN CAJA: $" + efectivoNeto + "\n" +
+            "----------------------------------\n" +
+            "🍽️ RESUMEN DE PLATILLOS:\n" +
+            detallePlatillos);
     }
-
-    // FUNCIÓN 9: Reiniciar turno para el día siguiente
+    // CANDADO 4: Reiniciar Día protegido con PIN jk59
     function reiniciarDia() {
-      if (confirm("¿Seguro que ya hiciste tu corte y quieres borrar las ventas de hoy para empezar un turno nuevo?")) {
-        ventasDelDia = [];
-        guardarEnMemoria();
-        alert("✅ Turno reiniciado en $0.");
+      if (!pedirPin("reiniciar el turno y borrar el corte del día")) return;
+
+      let seguro = confirm("⚠️ ¿Confirmas que ya guardaste captura del Corte del Día y deseas iniciar un nuevo turno en $0?");
+      if (seguro) {
+        ventas = [];
+        gastos = [];
+        for (let m in cuentas) cuentas[m].items = [];
+        guardarTodo();
+        dibujar();
+        alert("✅ ¡Turno reiniciado! Broti está listo para un nuevo día.");
       }
     }
-
-    // Pintamos la pantalla al abrir por si había cuentas guardadas
-    actualizarPantalla();
+    actualizarSelectMesas();
+    cambiarMesa();
   </script>
-</body>
+   </body>
 </html>
